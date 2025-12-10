@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Swag Labs Python Copy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% if session.get('user') %}
+    <div class="header_container">
+        <div class="app_logo">Swag Labs</div>
+        <div class="shopping_cart_container">
+            <a href="{{ url_for('cart') }}" class="shopping_cart_link">
+                {% if cart_count > 0 %}
+                <span class="shopping_cart_badge">{{ cart_count }}</span>
+                {% endif %}
+            </a>
+        </div>
+        <div class="menu-btn"><a href="{{ url_for('logout') }}">Logout</a></div>
+    </div>
+    {% endif %}
+
+    <div class="main_contents">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

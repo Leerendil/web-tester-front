@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header_secondary_container">
+    <span class="title">Products</span>
+    <!-- ✅ ДОБАВЛЕНО: Выпадающий список сортировки -->
+    <select class="product_sort_container" onchange="window.location.href='{{ url_for('inventory_page') }}?sort=' + this.value">
+        <option value="az" {% if sort_by == 'az' %}selected{% endif %}>Name (A to Z)</option>
+        <option value="za" {% if sort_by == 'za' %}selected{% endif %}>Name (Z to A)</option>
+        <option value="lohi" {% if sort_by == 'lohi' %}selected{% endif %}>Price (low to high)</option>
+        <option value="hilo" {% if sort_by == 'hilo' %}selected{% endif %}>Price (high to low)</option>
+    </select>
+</div>
+
+<div class="inventory_container">
+    <div class="inventory_list">
+        {% for item in inventory %}
+        <div class="inventory_item">
+            <div class="inventory_item_img">
+                <!-- ✅ ИСПРАВЛЕНИЕ: Замена заглушки на реальное изображение -->
+                <img src="{{ url_for('static', filename=item.img) }}" alt="{{ item.name }}" class="inventory_item_image">
+            </div>
+            <div class="inventory_item_description">
+                <div class="inventory_item_label">
+                    <a href="#" id="item_{{ item.id }}_title_link">
+                        <div class="inventory_item_name">{{ item.name }}</div>
+                    </a>
+                    <div class="inventory_item_desc">{{ item.desc }}</div>
+                </div>
+                <div class="pricebar">
+                    <div class="inventory_item_price">${{ item.price }}</div>
+                    <!-- ✅ ИСПРАВЛЕНО: Проверка, находится ли товар в корзине -->
+                    {% if item.id in cart_ids %}
+                        <button class="btn btn_secondary btn_small btn_inventory" id="remove-{{ item.name|lower|replace(' ', '-') }}" 
+                                onclick="window.location.href='{{ url_for('remove_from_cart', item_id=item.id) }}'">Remove</button>
+                    {% else %}
+                        <button class="btn btn_primary btn_small btn_inventory" id="add-to-cart-{{ item.name|lower|replace(' ', '-') }}"
+                                onclick="window.location.href='{{ url_for('add_to_cart', item_id=item.id) }}'">Add to cart</button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header_secondary_container">
+    <span class="title">Checkout: Overview</span>
+</div>
+
+<div class="checkout_summary_container">
+    <div class="cart_list">
+        {% for item in cart_items %}
+        <div class="cart_item">
+            <div class="cart_quantity">1</div>
+            <div class="cart_item_label">
+                <!-- ✅ ДОБАВЛЕНО: Изображение товара в обзоре заказа -->
+                <img src="{{ url_for('static', filename=item.img) }}" alt="{{ item.name }}" class="cart_item_image">
+                <div class="inventory_item_name">{{ item.name }}</div>
+                <div class="inventory_item_price">${{ item.price }}</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="summary_info">
+        <div class="summary_subtotal_label">Item total: ${{ total }}</div>
+        <div class="summary_tax_label">Tax: ${{ tax }}</div>
+        <div class="summary_total_label">Total: ${{ grand_total }}</div>
+    </div>
+
+    <div class="cart_footer">
+        <a href="{{ url_for('finish') }}" class="btn btn_action btn_medium" id="finish">Finish</a>
+    </div>
+</div>
+{% endblock %}

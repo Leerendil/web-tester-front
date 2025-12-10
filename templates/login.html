@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Swag Labs Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login_wrapper">
+    <div class="login_logo">MY WEB-APP</div>
+    <div class="login_container">
+        <form method="POST">
+            <input type="text" class="input_error form_input" placeholder="Username" id="user-name" name="user-name">
+            <input type="password" class="input_error form_input" placeholder="Password" id="password" name="password">
+            <input type="submit" class="submit-button btn_action" id="login-button" value="Login">
+            
+            {% if error %}
+            <div class="error-message-container error" data-test="error">
+                <h3 data-test="error">{{ error }}</h3>
+            </div>
+            {% endif %}
+        </form>
+    </div>
+</body>
+</html>

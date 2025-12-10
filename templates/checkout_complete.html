@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header_secondary_container">
+    <span class="title">Checkout: Complete!</span>
+</div>
+
+<div class="checkout_complete_container">
+    <!-- ✅ ИСПРАВЛЕНИЕ: Добавлен правильный class для поиска -->
+    <h2 class="complete-header">Thank you for your order!</h2>
+    <div class="complete-text">Your order has been dispatched, and will arrive just as fast as the pony can get there!</div>
+    <a href="{{ url_for('inventory_page') }}" class="btn btn_primary btn_small" id="back-to-products">Back Home</a>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header_secondary_container">
+    <span class="title">Your Cart</span>
+</div>
+
+<div class="cart_contents">
+    <div class="cart_list">
+        {% for item in cart_items %}
+        <div class="cart_item">
+            <div class="cart_quantity">1</div>
+            <div class="cart_item_label">
+                <!-- ✅ ДОБАВЛЕНО: Изображение товара в корзине -->
+                <img src="{{ url_for('static', filename=item.img) }}" alt="{{ item.name }}" class="cart_item_image">
+                <div class="inventory_item_name">{{ item.name }}</div>
+                <div class="inventory_item_desc">{{ item.desc }}</div>
+                <div class="inventory_item_price">${{ item.price }}</div>
+                <!-- ✅ ИСПРАВЛЕНИЕ: Изменена ссылка <a> на кнопку <button> -->
+                <button onclick="window.location.href='{{ url_for('remove_from_cart', item_id=item.id) }}'" 
+                        class="btn btn_secondary btn_small cart_button">Remove</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="cart_footer">
+        <a href="{{ url_for('inventory_page') }}" class="btn btn_secondary back">Continue Shopping</a>
+        
+        <a href="{{ url_for('checkout_step_one') }}" class="btn btn_action checkout_button" id="checkout">Checkout</a>
+    </div>
+</div>
+{% endblock %}

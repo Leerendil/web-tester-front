@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header_secondary_container">
+    <span class="title">Checkout: Your Information</span>
+</div>
+
+<div class="checkout_info">
+    <form method="POST">
+        <div class="checkout_info_wrapper">
+            <!-- ✅ ИСПРАВЛЕНИЕ: Изменены атрибуты name на first-name, last-name, postal-code -->
+            <input class="input_error form_input" placeholder="First Name" type="text" id="first-name" name="first-name">
+            <input class="input_error form_input" placeholder="Last Name" type="text" id="last-name" name="last-name">
+            <input class="input_error form_input" placeholder="Zip/Postal Code" type="text" id="postal-code" name="postal-code">
+        </div>
+        
+        {% if error %}
+        <div class="error-message-container error">
+            <h3 data-test="error">{{ error }}</h3>
+        </div>
+        {% endif %}
+
+        <div class="checkout_buttons">
+            <a href="{{ url_for('cart') }}" class="btn btn_secondary">Cancel</a>
+            <input type="submit" class="btn btn_primary btn_action" id="continue" value="Continue">
+        </div>
+    </form>
+</div>
+{% endblock %}
